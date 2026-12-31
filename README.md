@@ -1,12 +1,14 @@
-# Sumlator Domain Security Audit — GitHub Action
+# Sumlator Domain Security Audit — GitHub Action (`v2.0`)
 
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-Sumlator_Domain_Security_Audit-09090b?style=flat&logo=github)](https://github.com/marketplace/actions/sumlator-domain-security-audit)
 
+> Live docs & copy-paste workflows: https://tqpqpqp.github.io/sumlator-security-audit/
+
 > Live docs & setup portal: https://tqpqpqp.github.io/sumlator-security-audit/
 
-Zero-dependency Composite GitHub Action that audits your production domain's **HTTP security headers**, **SSL/TLS certificate**, **SPF**, and **DMARC** using the [Sumlator](https://sumlator.com) live inspection API, writes a rich Markdown report with an embeddable SVG security badge to `$GITHUB_STEP_SUMMARY`, and fails CI if security gates regress.
+Zero-dependency DevSecOps GitHub Action that audits one or multiple production domains for **HTTP security headers**, **SSL/TLS certificate hygiene**, **SPF / DMARC / DNSSEC / CAA**, and **passive CVE advisories**, uploads **SARIF 2.1.0** findings straight to **GitHub Security → Code Scanning**, and writes a full Markdown report to `$GITHUB_STEP_SUMMARY`.
 
-## Quick Start
+## Quick Start (SARIF 2.1.0 + Passive CVE Gate + Multi-Domain)
 
 ```yaml
 name: Domain Security Audit
@@ -18,70 +20,82 @@ on:
     - cron: '0 6 * * 1' # Weekly Monday 06:00 UTC
   workflow_dispatch:
 
+permissions:
+  contents: read
+  security-events: write
+
 jobs:
   security-audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Audit domain security with Sumlator
+      - name: Audit production domains with Sumlator
         id: sumlator
-        uses: tqpqpqp/sumlator-security-audit@v1
+        uses: tqpqpqp/sumlator-security-audit@v2
         with:
-          domain: example.com
-          min-security-grade: B
+          domains: |
+            example.com
+            app.example.com
+          fail-on-grade: D
+          fail-on-cve: 'true'
           require-spf: 'true'
           require-dmarc: 'true'
+          sarif-file: sumlator-audit.sarif
 
-      - name: Print outputs
-        run: |
-          echo "Security Grade: ${{ steps.sumlator.outputs.security-grade }}"
-          echo "Global Rank: ${{ steps.sumlator.outputs.global-rank }}"
-          echo "Badge: ${{ steps.sumlator.outputs.badge-markdown }}"
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.sumlator.outputs.sarif-file }}
 ```
 
 ## Inputs
 
 | Input | Required | Default | Description |
 | --- | :---: | --- | --- |
-| `domain` | Yes | — | Domain name to audit (e.g. `example.com`) |
-| `min-security-grade` | No | `B` | Minimum required HTTP security header grade (`A+`, `A`, `B`, `C`, `D`, `F`) |
-| `require-spf` | No | `true` | Fail if no SPF TXT record is detected (`true`/`false`) |
-| `require-dmarc` | No | `true` | Fail if no DMARC record is detected (`true`/`false`) |
+| `domain` | No* | `""` | Single domain name to audit (e.g. `example.com`) |
+| `domains` | No* | `""` | Multiple domains (newline- or comma-separated) |
+| `fail-on-grade` | No | `D` | Fail if HTTP security grade is at or below this grade (`A+`..`F`; `D` fails on `D`, `F`, or `N/A`) |
+| `min-security-grade` | No | `""` | Optional minimum required grade (`A+`..`F`, backward-compatible alias) |
+| `fail-on-cve` | No | `false` | Fail if high-confidence or CISA KEV passive CVEs are detected (`true`/`false`) |
+| `sarif-file` | No | `""` | Output path for a **SARIF 2.1.0** report (`github/codeql-action/upload-sarif@v3`) |
+| `require-spf` | No | `true` | Fail if SPF TXT record is missing or unchecked |
+| `require-dmarc` | No | `true` | Fail if DMARC TXT record is missing or unchecked |
+| `require-dnssec` | No | `false` | Fail if DNSSEC is not enabled |
+| `require-caa` | No | `false` | Fail if CAA DNS record is missing |
 | `api-url` | No | `https://sumlator.com` | Custom Sumlator API base URL |
-| `api-key` | No | `""` | Optional API key sent in the `X-API-Key` header |
+| `api-key` | No | `""` | Optional API key sent via `X-API-Key` |
+
+*\*Provide either `domain` or `domains`.*
 
 ## Outputs
 
 | Output | Description |
 | --- | --- |
-| `security-grade` | Detected HTTP security header grade (`A+` through `F`, or `N/A`) |
-| `global-rank` | Sumlator global rank number (empty string if domain is unranked) |
-| `badge-markdown` | Ready-to-paste Markdown badge snippet |
+| `security-grade` | Detected HTTP security header grade for primary domain (`A+`..`F`, or `N/A`) |
+| `global-rank` | Sumlator global rank for primary domain (empty if unranked) |
+| `badge-markdown` | Ready-to-paste Markdown Security SVG badge snippet |
+| `cve-count` | Total passive CVE advisories detected across audited domains |
+| `sarif-file` | Path to generated SARIF 2.1.0 file (empty if not requested) |
+| `passed` | `"true"` if all gates passed across all domains, `"false"` otherwise |
 
-## Security Badge
+## SARIF 2.1.0 Rules
 
-The action automatically includes your live security badge in the workflow Step Summary and `badge-markdown` output:
-
-```markdown
-[![Sumlator Security](https://sumlator.com/badge/example.com.svg?style=security)](https://sumlator.com/site/example.com)
-```
-
-Or embed the full auto Dark/Light README profile card (`rank`, `tech stack`, `security grade`, `AI readiness`):
-
-```html
-<a href="https://sumlator.com/site/example.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://sumlator.com/badge/card/example.com.svg?theme=dark" />
-    <img alt="example.com — Sumlator Profile" src="https://sumlator.com/badge/card/example.com.svg?theme=light" />
-  </picture>
-</a>
-```
-
-Customize at https://sumlator.com/badge
+| Rule ID | Severity | Description |
+| --- | :---: | --- |
+| `SUMLATOR-HDR-GRADE` | Error | HTTP security header grade below policy threshold |
+| `SUMLATOR-HDR-MISSING` | Warning | Recommended HTTP security header missing (HSTS, CSP, etc.) |
+| `SUMLATOR-EMAIL-SPF` | Error | SPF record missing or unchecked |
+| `SUMLATOR-EMAIL-DMARC` | Error | DMARC record missing or unchecked |
+| `SUMLATOR-DNS-DNSSEC` | Warning/Error | DNSSEC not enabled |
+| `SUMLATOR-DNS-CAA` | Warning/Error | CAA record missing |
+| `SUMLATOR-TLS-INVALID` | Error | Invalid TLS certificate or no working HTTPS |
+| `SUMLATOR-TLS-EXPIRING` | Warning | TLS certificate expires within 14 days |
+| `SUMLATOR-CVE-PASSIVE` | Error/Warning | Passive version-based CVE advisory detected on observed web stack |
+| `SUMLATOR-API-ERROR` | Error | Live inspection API returned an error |
 
 ## Requirements
 
 - Runs on any GitHub-hosted runner with **Node.js 18+** (uses built-in `fetch`, zero npm install overhead).
-- Pass `api-key` via GitHub Secrets (`${{ secrets.SUMLATOR_API_KEY }}`) if targeting a rate-limit-exempt key.
 
 ## License
 
