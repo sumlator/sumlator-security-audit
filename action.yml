@@ -1,5 +1,5 @@
 name: 'Sumlator Domain Security Audit'
-description: 'Audit domain HTTP security headers, SSL/TLS, SPF, and DMARC via Sumlator API with CI/CD pass/fail gates and Markdown Step Summary.'
+description: 'Audit domain HTTP security headers, SSL/TLS, SPF & DMARC via Sumlator API with CI/CD pass/fail gates & Step Summary.'
 author: 'Sumlator'
 branding:
   icon: 'shield'
