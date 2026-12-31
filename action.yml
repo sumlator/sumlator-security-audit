@@ -1,5 +1,5 @@
 name: 'Sumlator Domain Security Audit'
-description: 'Audit domain HTTP security headers, SSL/TLS, SPF & DMARC via Sumlator API with CI/CD pass/fail gates & Step Summary.'
+description: 'Audit domain HTTP headers, TLS, SPF/DMARC, DNSSEC & passive CVEs via Sumlator with SARIF 2.1.0 & CI/CD gates.'
 author: 'Sumlator'
 branding:
   icon: 'shield'
@@ -7,12 +7,29 @@ branding:
 
 inputs:
   domain:
-    description: 'Domain name to audit (e.g. example.com)'
-    required: true
-  min-security-grade:
-    description: 'Minimum required HTTP security header grade (A+, A, B, C, D, F)'
+    description: 'Single domain name to audit (e.g. example.com). Optional when "domains" is provided.'
     required: false
-    default: 'B'
+    default: ''
+  domains:
+    description: 'Multiple domains to audit (newline- or comma-separated, e.g. "example.com\napi.example.com")'
+    required: false
+    default: ''
+  fail-on-grade:
+    description: 'Fail the audit if HTTP security header grade is at or below this grade (A+, A, B, C, D, F). Defaults to D when neither fail-on-grade nor min-security-grade is set.'
+    required: false
+    default: ''
+  min-security-grade:
+    description: 'Optional minimum required HTTP security header grade (A+, A, B, C, D, F). Kept for backward compatibility.'
+    required: false
+    default: ''
+  fail-on-cve:
+    description: 'Fail the audit if high-confidence or CISA KEV passive CVEs are detected (true/false)'
+    required: false
+    default: 'false'
+  sarif-file:
+    description: 'Optional file path to write a SARIF 2.1.0 report for github/codeql-action/upload-sarif@v3 (e.g. sumlator-audit.sarif)'
+    required: false
+    default: ''
   require-spf:
     description: 'Fail the audit if no SPF TXT record is detected (true/false)'
     required: false
@@ -21,6 +38,14 @@ inputs:
     description: 'Fail the audit if no DMARC record is detected (true/false)'
     required: false
     default: 'true'
+  require-dnssec:
+    description: 'Fail the audit if DNSSEC is not enabled (true/false)'
+    required: false
+    default: 'false'
+  require-caa:
+    description: 'Fail the audit if no CAA DNS record is detected (true/false)'
+    required: false
+    default: 'false'
   api-url:
     description: 'Sumlator API base URL'
     required: false
@@ -32,14 +57,23 @@ inputs:
 
 outputs:
   security-grade:
-    description: 'Detected HTTP security header grade (A+ to F, or N/A)'
+    description: 'Detected HTTP security header grade (primary domain, A+ to F, or N/A)'
     value: ${{ steps.audit.outputs.security-grade }}
   global-rank:
-    description: 'Sumlator global rank for the domain (empty if unranked)'
+    description: 'Sumlator global rank for the primary domain (empty if unranked)'
     value: ${{ steps.audit.outputs.global-rank }}
   badge-markdown:
     description: 'Markdown snippet to embed the Sumlator Security SVG badge'
     value: ${{ steps.audit.outputs.badge-markdown }}
+  cve-count:
+    description: 'Total passive CVE advisories detected across audited domains'
+    value: ${{ steps.audit.outputs.cve-count }}
+  sarif-file:
+    description: 'Path to the generated SARIF 2.1.0 file (empty if sarif-file input was not set)'
+    value: ${{ steps.audit.outputs.sarif-file }}
+  passed:
+    description: 'Overall gate status ("true" or "false")'
+    value: ${{ steps.audit.outputs.passed }}
 
 runs:
   using: 'composite'
@@ -49,9 +83,15 @@ runs:
       shell: bash
       env:
         INPUT_DOMAIN: ${{ inputs.domain }}
+        INPUT_DOMAINS: ${{ inputs.domains }}
+        INPUT_FAIL_ON_GRADE: ${{ inputs.fail-on-grade }}
         INPUT_MIN_SECURITY_GRADE: ${{ inputs.min-security-grade }}
+        INPUT_FAIL_ON_CVE: ${{ inputs.fail-on-cve }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
         INPUT_REQUIRE_SPF: ${{ inputs.require-spf }}
         INPUT_REQUIRE_DMARC: ${{ inputs.require-dmarc }}
+        INPUT_REQUIRE_DNSSEC: ${{ inputs.require-dnssec }}
+        INPUT_REQUIRE_CAA: ${{ inputs.require-caa }}
         INPUT_API_URL: ${{ inputs.api-url }}
         INPUT_API_KEY: ${{ inputs.api-key }}
       run: node "${{ github.action_path }}/audit.mjs"
