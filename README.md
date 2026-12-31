@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Audit domain security with Sumlator
         id: sumlator
-        uses: tqpqpqp/sumlator-security-audit@main
+        uses: tqpqpqp/sumlator-security-audit@v1
         with:
           domain: example.com
           min-security-grade: B
