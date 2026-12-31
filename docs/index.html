@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sumlator Domain Security Audit — Free CI/CD GitHub Action</title>
+  <meta name="description" content="Free zero-dependency GitHub Action to audit HTTP security headers (HSTS, CSP, Grade A+..F), SSL/TLS, SPF, DMARC, and /llms.txt in CI/CD via Sumlator.">
+  <link rel="canonical" href="https://tqpqpqp.github.io/sumlator-security-audit/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sumlator Domain Security Audit — Free GitHub Action">
+  <meta property="og:description" content="Zero-dependency Composite GitHub Action for HTTP security headers, SSL/TLS, SPF/DMARC, and /llms.txt CI/CD gates with SVG badges.">
+  <meta property="og:url" content="https://tqpqpqp.github.io/sumlator-security-audit/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator Domain Security Audit — Free Zero-Auth GitHub Action", "url": "https://tqpqpqp.github.io/sumlator-security-audit/", "description": "Free zero-dependency GitHub Action to audit HTTP security headers (A+ to F), SSL/TLS, SPF, DMARC, and /llms.txt in CI/CD with pass/fail gates and SVG badges."}, {"@type": "SoftwareApplication", "name": "Sumlator Domain Security Audit (GitHub Action)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows (GitHub Actions)", "softwareVersion": "1.1.0", "license": "https://opensource.org/licenses/MIT", "url": "https://github.com/tqpqpqp/sumlator-security-audit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #111114;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --fg: #fafafa;
+      --muted: #a1a1aa;
+      --code-bg: #18181b;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff;
+        --panel: #fafafa;
+        --border: #e4e4e7;
+        --border-strong: #d4d4d8;
+        --fg: #09090b;
+        --muted: #52525b;
+        --code-bg: #f4f4f5;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+    a:hover { text-decoration-color: var(--fg); }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .badge { font-size: 11px; padding: 2px 7px; border: 1px solid var(--border-strong); border-radius: 4px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--fg); }
+    .hero { padding: 30px 0 24px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.025em; margin: 0 0 10px; line-height: 1.15; }
+    .lead { margin: 0 0 16px; max-width: 820px; color: var(--muted); font-size: 15px; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 5px; font-size: 13px; font-weight: 500; text-decoration: none; border: 1px solid var(--border-strong); background: var(--panel); color: var(--fg); cursor: pointer; }
+    .btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .btn:hover { opacity: 0.88; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 18px; }
+    .metric { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+    .metric strong { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+    .metric span { font-size: 12px; color: var(--muted); }
+    section { padding: 28px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 600; }
+    .card-desc { margin: 0; font-size: 12.5px; color: var(--muted); }
+    pre { margin: 0; padding: 10px 12px; background: var(--code-bg); border-radius: 4px; overflow-x: auto; font-size: 12px; line-height: 1.48; }
+    .copy-btn { font-size: 12px; padding: 4px 9px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--code-bg); color: var(--fg); cursor: pointer; white-space: nowrap; }
+    .copy-btn:hover { border-color: var(--fg); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--panel); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; font-size: 13px; }
+    .links-grid ul { margin: 6px 0 0; padding-left: 18px; }
+    .links-grid li { margin-bottom: 5px; color: var(--muted); }
+    footer { padding-top: 20px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://sumlator.com">Sumlator Security Audit <span class="badge">v1.1.0 · GitHub Action · MIT</span></a>
+      <nav aria-label="Primary links">
+        <a href="https://sumlator.com/tools/site-check">Live Site Check</a>
+        <a href="https://sumlator.com/developers">API Docs</a>
+        <a href="https://tqpqpqp.github.io/sumlator-mcp/">MCP Docs</a>
+        <a href="https://tqpqpqp.github.io/sumlator-cli/">CLI Docs</a>
+        <a href="https://tqpqpqp.github.io/sumlator-open-datasets/">Open Datasets</a>
+        <a href="https://github.com/tqpqpqp/sumlator-security-audit">GitHub Repo</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>Zero-Auth Domain Security Audit — GitHub Action</h1>
+      <p class="lead">Composite GitHub Action powered by Node.js 18+ built-in <code>fetch</code> (zero npm install overhead) that audits your production domain's <strong>HTTP security headers (HSTS, CSP, X-Frame-Options, Referrer-Policy)</strong>, <strong>SSL/TLS certificate</strong>, <strong>SPF</strong>, <strong>DMARC</strong>, and <strong>/llms.txt</strong> via <a href="https://sumlator.com">Sumlator</a>, writes a Markdown summary + SVG badge to <code>$GITHUB_STEP_SUMMARY</code>, and fails CI if security gates regress.</p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary copy-btn" data-copy="uses: tqpqpqp/sumlator-security-audit@v1.1.0">Copy Action Pin (@v1.1.0)</button>
+        <a class="btn" href="https://github.com/tqpqpqp/sumlator-security-audit/releases/tag/v1.1.0">Release v1.1.0</a>
+        <a class="btn" href="https://sumlator.com/tools/site-check">Run Live Web Check</a>
+        <a href="https://sumlator.com/site/cloudflare.com"><img src="https://sumlator.com/badge/cloudflare.com.svg?style=security" alt="Example Sumlator Security Badge" height="22"></a>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong>HTTP Headers</strong><span>HSTS, CSP, X-Frame, Grade A+..F</span></div>
+        <div class="metric"><strong>SSL / TLS</strong><span>Certificate validity &amp; issuer check</span></div>
+        <div class="metric"><strong>SPF &amp; DMARC</strong><span>Email anti-spoofing policy gates</span></div>
+        <div class="metric"><strong>/llms.txt</strong><span>AI crawler &amp; agent discovery signal</span></div>
+        <div class="metric"><strong>0 Deps · Free</strong><span>Node 18+ composite action · Zero auth</span></div>
+      </div>
+    </div>
+
+    <section id="workflows">
+      <h2>Copy-Paste GitHub Actions Workflows</h2>
+      <div class="grid">
+        <article class="card">
+  <div class="card-head"><span>1. Pull Request &amp; Push Security Gate</span><button type="button" class="copy-btn" data-copy="name: Domain Security Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Audit production domain with Sumlator
+        id: sumlator
+        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        with:
+          domain: example.com
+          min-security-grade: B
+          require-spf: &#x27;true&#x27;
+          require-dmarc: &#x27;true&#x27;
+
+      - name: Print outputs
+        run: |
+          echo &quot;Security Grade: ${{ steps.sumlator.outputs.security-grade }}&quot;
+          echo &quot;Global Rank: ${{ steps.sumlator.outputs.global-rank }}&quot;
+          echo &quot;Badge: ${{ steps.sumlator.outputs.badge-markdown }}&quot;">Copy YAML</button></div>
+  <p class="card-desc">Fail CI if your production domain&#x27;s HTTP security headers drop below Grade B or if SPF/DMARC records disappear, and publish an SVG badge to $GITHUB_STEP_SUMMARY.</p>
+  <pre><code>name: Domain Security Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Audit production domain with Sumlator
+        id: sumlator
+        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        with:
+          domain: example.com
+          min-security-grade: B
+          require-spf: &#x27;true&#x27;
+          require-dmarc: &#x27;true&#x27;
+
+      - name: Print outputs
+        run: |
+          echo &quot;Security Grade: ${{ steps.sumlator.outputs.security-grade }}&quot;
+          echo &quot;Global Rank: ${{ steps.sumlator.outputs.global-rank }}&quot;
+          echo &quot;Badge: ${{ steps.sumlator.outputs.badge-markdown }}&quot;</code></pre>
+</article><article class="card">
+  <div class="card-head"><span>2. Weekly Scheduled Security &amp; TLS Monitor</span><button type="button" class="copy-btn" data-copy="name: Weekly Domain Security Audit
+
+on:
+  schedule:
+    - cron: &#x27;0 6 * * 1&#x27;
+  workflow_dispatch:
+
+jobs:
+  weekly-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce Grade A + SPF/DMARC
+        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        with:
+          domain: example.com
+          min-security-grade: A
+          require-spf: &#x27;true&#x27;
+          require-dmarc: &#x27;true&#x27;">Copy YAML</button></div>
+  <p class="card-desc">Run every Monday at 06:00 UTC (plus manual dispatch) to catch silent TLS regressions, missing HSTS/CSP headers, or broken DMARC policies before users do.</p>
+  <pre><code>name: Weekly Domain Security Audit
+
+on:
+  schedule:
+    - cron: &#x27;0 6 * * 1&#x27;
+  workflow_dispatch:
+
+jobs:
+  weekly-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce Grade A + SPF/DMARC
+        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        with:
+          domain: example.com
+          min-security-grade: A
+          require-spf: &#x27;true&#x27;
+          require-dmarc: &#x27;true&#x27;</code></pre>
+</article><article class="card">
+  <div class="card-head"><span>3. Multi-Domain Matrix Audit (Production + Docs + API)</span><button type="button" class="copy-btn" data-copy="name: Fleet Security Audit
+
+on:
+  schedule:
+    - cron: &#x27;0 7 * * 1&#x27;
+  workflow_dispatch:
+
+jobs:
+  audit-fleet:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: [example.com, docs.example.com, api.example.com]
+    steps:
+      - name: Audit ${{ matrix.domain }}
+        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        with:
+          domain: ${{ matrix.domain }}
+          min-security-grade: B
+          require-spf: &#x27;true&#x27;
+          require-dmarc: &#x27;true&#x27;">Copy YAML</button></div>
+  <p class="card-desc">Audit your entire public domain fleet in parallel with fail-fast disabled so every domain gets its own Step Summary report.</p>
+  <pre><code>name: Fleet Security Audit
+
+on:
+  schedule:
+    - cron: &#x27;0 7 * * 1&#x27;
+  workflow_dispatch:
+
+jobs:
+  audit-fleet:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: [example.com, docs.example.com, api.example.com]
+    steps:
+      - name: Audit ${{ matrix.domain }}
+        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        with:
+          domain: ${{ matrix.domain }}
+          min-security-grade: B
+          require-spf: &#x27;true&#x27;
+          require-dmarc: &#x27;true&#x27;</code></pre>
+</article>
+      </div>
+    </section>
+
+    <section id="reference">
+      <h2>Inputs &amp; Outputs Reference</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Input</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody><tr><td><code>domain</code></td><td>Yes</td><td><code>—</code></td><td>Domain name to audit (e.g. example.com)</td></tr><tr><td><code>min-security-grade</code></td><td>No</td><td><code>B</code></td><td>Minimum required HTTP security header grade (A+, A, B, C, D, F)</td></tr><tr><td><code>require-spf</code></td><td>No</td><td><code>true</code></td><td>Fail CI if no SPF TXT record is detected (true/false)</td></tr><tr><td><code>require-dmarc</code></td><td>No</td><td><code>true</code></td><td>Fail CI if no DMARC record is detected (true/false)</td></tr><tr><td><code>api-url</code></td><td>No</td><td><code>https://sumlator.com</code></td><td>Custom Sumlator API base URL</td></tr><tr><td><code>api-key</code></td><td>No</td><td><code>&quot;&quot;</code></td><td>Optional Sumlator API key sent in X-API-Key header</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Output</th><th>Description</th></tr></thead>
+          <tbody><tr><td><code>security-grade</code></td><td>Detected HTTP security header grade (A+ through F, or N/A)</td></tr><tr><td><code>global-rank</code></td><td>Sumlator multi-source global rank number (empty if unranked)</td></tr><tr><td><code>badge-markdown</code></td><td>Ready-to-paste Markdown SVG security badge snippet</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <h2>Sumlator Open-Source Portals &amp; Tools</h2>
+      <div class="links-grid">
+        <div>
+          <strong>Live GitHub Pages Portals</strong>
+          <ul>
+            <li><a href="https://tqpqpqp.github.io/sumlator-open-datasets/">Open Web Infrastructure Datasets (CC BY 4.0 Parquet/CSV)</a></li>
+            <li><a href="https://tqpqpqp.github.io/sumlator-mcp/">Official MCP Server Docs (20 Zero-Auth Tools)</a></li>
+            <li><a href="https://tqpqpqp.github.io/sumlator-cli/">Zero-Dependency CLI Reference (search, audit, bulk)</a></li>
+            <li><a href="https://tqpqpqp.github.io/sumlator-sheets/">Google Sheets Domain Enrichment Formulas</a> (<a href="https://github.com/tqpqpqp/sumlator-sheets">GitHub</a>)</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Live Web Tools &amp; Telemetry</strong>
+          <ul>
+            <li><a href="https://sumlator.com/tools/site-check">Live Site Security &amp; Header Check</a></li>
+            <li><a href="https://sumlator.com/badge">Embeddable Dark/Light README Profile Card Studio</a></li>
+            <li><a href="https://sumlator.com/cve">Aggregate Web CVE Exposure Telemetry</a></li>
+            <li><a href="https://sumlator.com/developers">OpenAPI &amp; Developer Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>MIT Licensed · Zero runtime dependencies · Marketplace branding: shield/blue</span>
+      <span>Published by <a href="https://sumlator.com">Sumlator</a> · <a href="https://github.com/tqpqpqp">github.com/tqpqpqp</a></span>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-copy') || '';
+        if (!val) return;
+        var orig = btn.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = orig; }, 1400);
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
