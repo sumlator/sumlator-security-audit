@@ -1,0 +1,57 @@
+name: 'Sumlator Domain Security Audit'
+description: 'Audit domain HTTP security headers, SSL/TLS, SPF, and DMARC via Sumlator API with CI/CD pass/fail gates and Markdown Step Summary.'
+author: 'Sumlator'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  domain:
+    description: 'Domain name to audit (e.g. example.com)'
+    required: true
+  min-security-grade:
+    description: 'Minimum required HTTP security header grade (A+, A, B, C, D, F)'
+    required: false
+    default: 'B'
+  require-spf:
+    description: 'Fail the audit if no SPF TXT record is detected (true/false)'
+    required: false
+    default: 'true'
+  require-dmarc:
+    description: 'Fail the audit if no DMARC record is detected (true/false)'
+    required: false
+    default: 'true'
+  api-url:
+    description: 'Sumlator API base URL'
+    required: false
+    default: 'https://sumlator.com'
+  api-key:
+    description: 'Optional Sumlator API key sent via X-API-Key header'
+    required: false
+    default: ''
+
+outputs:
+  security-grade:
+    description: 'Detected HTTP security header grade (A+ to F, or N/A)'
+    value: ${{ steps.audit.outputs.security-grade }}
+  global-rank:
+    description: 'Sumlator global rank for the domain (empty if unranked)'
+    value: ${{ steps.audit.outputs.global-rank }}
+  badge-markdown:
+    description: 'Markdown snippet to embed the Sumlator Security SVG badge'
+    value: ${{ steps.audit.outputs.badge-markdown }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: audit
+      name: Run Sumlator domain security audit
+      shell: bash
+      env:
+        INPUT_DOMAIN: ${{ inputs.domain }}
+        INPUT_MIN_SECURITY_GRADE: ${{ inputs.min-security-grade }}
+        INPUT_REQUIRE_SPF: ${{ inputs.require-spf }}
+        INPUT_REQUIRE_DMARC: ${{ inputs.require-dmarc }}
+        INPUT_API_URL: ${{ inputs.api-url }}
+        INPUT_API_KEY: ${{ inputs.api-key }}
+      run: node "${{ github.action_path }}/audit.mjs"
