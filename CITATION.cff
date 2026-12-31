@@ -9,8 +9,8 @@ authors:
 version: "2.0.0"
 date-released: "2026-12-31"
 license: MIT
-repository-code: "https://github.com/tqpqpqp/sumlator-security-audit"
-url: "https://tqpqpqp.github.io/sumlator-security-audit/"
+repository-code: "https://github.com/sumlator/sumlator-security-audit"
+url: "https://sumlator.github.io/sumlator-security-audit/"
 keywords:
   - github-actions
   - devsecops

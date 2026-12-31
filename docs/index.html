@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sumlator Domain Security Audit — Free CI/CD GitHub Action</title>
   <meta name="description" content="Free zero-dependency GitHub Action to audit HTTP security headers (HSTS, CSP, Grade A+..F), SSL/TLS, SPF, DMARC, and /llms.txt in CI/CD via Sumlator.">
-  <link rel="canonical" href="https://tqpqpqp.github.io/sumlator-security-audit/">
+  <link rel="canonical" href="https://sumlator.github.io/sumlator-security-audit/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sumlator Domain Security Audit — Free GitHub Action">
   <meta property="og:description" content="Zero-dependency Composite GitHub Action for HTTP security headers, SSL/TLS, SPF/DMARC, and /llms.txt CI/CD gates with SVG badges.">
-  <meta property="og:url" content="https://tqpqpqp.github.io/sumlator-security-audit/">
+  <meta property="og:url" content="https://sumlator.github.io/sumlator-security-audit/">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator Domain Security Audit — Free Zero-Auth GitHub Action", "url": "https://tqpqpqp.github.io/sumlator-security-audit/", "description": "Free zero-dependency GitHub Action to audit HTTP security headers (A+ to F), SSL/TLS, SPF, DMARC, and /llms.txt in CI/CD with pass/fail gates and SVG badges."}, {"@type": "SoftwareApplication", "name": "Sumlator Domain Security Audit (GitHub Action)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows (GitHub Actions)", "softwareVersion": "2.0.0", "license": "https://opensource.org/licenses/MIT", "url": "https://github.com/tqpqpqp/sumlator-security-audit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator Domain Security Audit — Free Zero-Auth GitHub Action", "url": "https://sumlator.github.io/sumlator-security-audit/", "description": "Free zero-dependency GitHub Action to audit HTTP security headers (A+ to F), SSL/TLS, SPF, DMARC, and /llms.txt in CI/CD with pass/fail gates and SVG badges."}, {"@type": "SoftwareApplication", "name": "Sumlator Domain Security Audit (GitHub Action)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows (GitHub Actions)", "softwareVersion": "2.0.0", "license": "https://opensource.org/licenses/MIT", "url": "https://github.com/sumlator/sumlator-security-audit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
   <style>
     :root {
       --bg: #09090b;
@@ -83,10 +83,10 @@
       <nav aria-label="Primary links">
         <a href="https://sumlator.com/tools/site-check">Live Site Check</a>
         <a href="https://sumlator.com/developers">API Docs</a>
-        <a href="https://tqpqpqp.github.io/sumlator-mcp/">MCP Docs</a>
-        <a href="https://tqpqpqp.github.io/sumlator-cli/">CLI Docs</a>
-        <a href="https://tqpqpqp.github.io/sumlator-open-datasets/">Open Datasets</a>
-        <a href="https://github.com/tqpqpqp/sumlator-security-audit">GitHub Repo</a>
+        <a href="https://sumlator.github.io/sumlator-mcp/">MCP Docs</a>
+        <a href="https://sumlator.github.io/sumlator-cli/">CLI Docs</a>
+        <a href="https://sumlator.github.io/sumlator-open-datasets/">Open Datasets</a>
+        <a href="https://github.com/sumlator/sumlator-security-audit">GitHub Repo</a>
       </nav>
     </header>
 
@@ -94,8 +94,8 @@
       <h1>Zero-Auth Domain Security Audit — GitHub Action</h1>
       <p class="lead">Composite GitHub Action powered by Node.js 18+ built-in <code>fetch</code> (zero npm install overhead) that audits your production domain's <strong>HTTP security headers (HSTS, CSP, X-Frame-Options, Referrer-Policy)</strong>, <strong>SSL/TLS certificate</strong>, <strong>SPF</strong>, <strong>DMARC</strong>, and <strong>/llms.txt</strong> via <a href="https://sumlator.com">Sumlator</a>, writes a Markdown summary + SVG badge to <code>$GITHUB_STEP_SUMMARY</code>, and fails CI if security gates regress.</p>
       <div class="cta-row">
-        <button type="button" class="btn btn-primary copy-btn" data-copy="uses: tqpqpqp/sumlator-security-audit@v2">Copy Action Pin (@v1.1.0)</button>
-        <a class="btn" href="https://github.com/tqpqpqp/sumlator-security-audit/releases/tag/v2.0.0">Release v2.0.0</a>
+        <button type="button" class="btn btn-primary copy-btn" data-copy="uses: sumlator/sumlator-security-audit@v2">Copy Action Pin (@v1.1.0)</button>
+        <a class="btn" href="https://github.com/sumlator/sumlator-security-audit/releases/tag/v2.0.0">Release v2.0.0</a>
         <a class="btn" href="https://github.com/marketplace/actions/sumlator-domain-security-audit" target="_blank" rel="noopener">GitHub Marketplace</a>
         <a class="btn" href="https://sumlator.com/tools/site-check">Run Live Web Check</a>
         <a href="https://sumlator.com/site/cloudflare.com"><img src="https://sumlator.com/badge/cloudflare.com.svg?style=security" alt="Example Sumlator Security Badge" height="22"></a>
@@ -126,7 +126,7 @@ jobs:
     steps:
       - name: Audit production domain with Sumlator
         id: sumlator
-        uses: tqpqpqp/sumlator-security-audit@v2
+        uses: sumlator/sumlator-security-audit@v2
         with:
           domain: example.com
           min-security-grade: B
@@ -152,7 +152,7 @@ jobs:
     steps:
       - name: Audit production domain with Sumlator
         id: sumlator
-        uses: tqpqpqp/sumlator-security-audit@v2
+        uses: sumlator/sumlator-security-audit@v2
         with:
           domain: example.com
           min-security-grade: B
@@ -177,7 +177,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Enforce Grade A + SPF/DMARC
-        uses: tqpqpqp/sumlator-security-audit@v2
+        uses: sumlator/sumlator-security-audit@v2
         with:
           domain: example.com
           min-security-grade: A
@@ -196,7 +196,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Enforce Grade A + SPF/DMARC
-        uses: tqpqpqp/sumlator-security-audit@v2
+        uses: sumlator/sumlator-security-audit@v2
         with:
           domain: example.com
           min-security-grade: A
@@ -219,7 +219,7 @@ jobs:
         domain: [example.com, docs.example.com, api.example.com]
     steps:
       - name: Audit ${{ matrix.domain }}
-        uses: tqpqpqp/sumlator-security-audit@v2
+        uses: sumlator/sumlator-security-audit@v2
         with:
           domain: ${{ matrix.domain }}
           min-security-grade: B
@@ -242,7 +242,7 @@ jobs:
         domain: [example.com, docs.example.com, api.example.com]
     steps:
       - name: Audit ${{ matrix.domain }}
-        uses: tqpqpqp/sumlator-security-audit@v2
+        uses: sumlator/sumlator-security-audit@v2
         with:
           domain: ${{ matrix.domain }}
           min-security-grade: B
@@ -264,7 +264,7 @@ jobs:
       security-events: write
     steps:
       - name: Audit domains &amp; export SARIF 2.1.0
-        uses: tqpqpqp/sumlator-security-audit@v2
+        uses: sumlator/sumlator-security-audit@v2
         with:
           domains: |
             example.com
@@ -287,7 +287,7 @@ jobs:
     permissions:
       security-events: write
     steps:
-      - uses: tqpqpqp/sumlator-security-audit@v2
+      - uses: sumlator/sumlator-security-audit@v2
         with:
           domains: |
             example.com
@@ -325,11 +325,11 @@ jobs:
         <div>
           <strong>Live GitHub Pages Portals</strong>
           <ul>
-            <li><a href="https://tqpqpqp.github.io/sumlator-open-datasets/">Open Web Infrastructure Datasets (CC BY 4.0 Parquet/CSV)</a></li>
-            <li><a href="https://tqpqpqp.github.io/sumlator-duckdb-cookbook/">DuckDB SQL Cookbook Portal (18 Live httpfs Parquet Queries)</a></li>
-            <li><a href="https://tqpqpqp.github.io/sumlator-mcp/">Official MCP Server Docs (20 Zero-Auth Tools)</a></li>
-            <li><a href="https://tqpqpqp.github.io/sumlator-cli/">Zero-Dependency CLI Reference (search, audit, bulk)</a></li>
-            <li><a href="https://tqpqpqp.github.io/sumlator-sheets/">Google Sheets Domain Enrichment Formulas</a> (<a href="https://github.com/tqpqpqp/sumlator-sheets">GitHub</a>)</li>
+            <li><a href="https://sumlator.github.io/sumlator-open-datasets/">Open Web Infrastructure Datasets (CC BY 4.0 Parquet/CSV)</a></li>
+            <li><a href="https://sumlator.github.io/sumlator-duckdb-cookbook/">DuckDB SQL Cookbook Portal (18 Live httpfs Parquet Queries)</a></li>
+            <li><a href="https://sumlator.github.io/sumlator-mcp/">Official MCP Server Docs (20 Zero-Auth Tools)</a></li>
+            <li><a href="https://sumlator.github.io/sumlator-cli/">Zero-Dependency CLI Reference (search, audit, bulk)</a></li>
+            <li><a href="https://sumlator.github.io/sumlator-sheets/">Google Sheets Domain Enrichment Formulas</a> (<a href="https://github.com/sumlator/sumlator-sheets">GitHub</a>)</li>
           </ul>
         </div>
         <div>
@@ -346,7 +346,7 @@ jobs:
 
     <footer>
       <span>MIT Licensed · Zero runtime dependencies · Marketplace branding: shield/blue</span>
-      <span>Published by <a href="https://sumlator.com">Sumlator</a> · <a href="https://github.com/tqpqpqp">github.com/tqpqpqp</a></span>
+      <span>Published by <a href="https://sumlator.com">Sumlator</a> · <a href="https://github.com/sumlator">github.com/sumlator</a></span>
     </footer>
   </div>
   <script>

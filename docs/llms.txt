@@ -3,9 +3,9 @@
 > Zero-dependency Composite GitHub Action auditing HTTP security headers (A+..F), SSL/TLS, SPF/DMARC, DNSSEC, and high-confidence/CISA KEV passive CVEs with SARIF 2.1.0 Code Scanning export and multi-domain CI/CD gates.
 
 ## Usage & Links
-- Workflow Action: `uses: tqpqpqp/sumlator-security-audit@v2` (`@v1` preserved on `v1.1.1`)
+- Workflow Action: `uses: sumlator/sumlator-security-audit@v2` (`@v1` preserved on `v1.1.1`)
 - GitHub Marketplace: https://github.com/marketplace/actions/sumlator-domain-security-audit
-- GitHub Repository: https://github.com/tqpqpqp/sumlator-security-audit
+- GitHub Repository: https://github.com/sumlator/sumlator-security-audit
 
 ## Canonical Platform & Discovery
 - Primary Machine Guide: https://sumlator.com/llms.txt
@@ -19,9 +19,9 @@
 - Kaggle Mirror (8 Public CC BY 4.0 Repos): https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
 
 ## All 6 Sumlator GitHub Pages Portals
-- https://tqpqpqp.github.io/sumlator-mcp/
-- https://tqpqpqp.github.io/sumlator-cli/
-- https://tqpqpqp.github.io/sumlator-security-audit/
-- https://tqpqpqp.github.io/sumlator-sheets/
-- https://tqpqpqp.github.io/sumlator-duckdb-cookbook/
-- https://tqpqpqp.github.io/sumlator-open-datasets/
+- https://sumlator.github.io/sumlator-mcp/
+- https://sumlator.github.io/sumlator-cli/
+- https://sumlator.github.io/sumlator-security-audit/
+- https://sumlator.github.io/sumlator-sheets/
+- https://sumlator.github.io/sumlator-duckdb-cookbook/
+- https://sumlator.github.io/sumlator-open-datasets/
