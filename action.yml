@@ -1,5 +1,5 @@
 name: 'Sumlator Domain Security Audit'
-description: 'DevSecOps GitHub Action: audit HTTP security headers, SSL/TLS, SPF/DMARC/DNSSEC/CAA, and passive CVEs via Sumlator with SARIF 2.1.0 Code Scanning upload, multi-domain support, and Markdown Step Summary.'
+description: 'Audit HTTP security headers, SSL/TLS, SPF/DMARC/DNSSEC/CAA & passive CVEs with SARIF 2.1.0 upload and Step Summary.'
 author: 'Sumlator'
 branding:
   icon: 'shield'
