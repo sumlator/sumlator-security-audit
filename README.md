@@ -1,5 +1,7 @@
 # Sumlator Domain Security Audit — GitHub Action
 
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-Sumlator_Domain_Security_Audit-09090b?style=flat&logo=github)](https://github.com/marketplace/actions/sumlator-domain-security-audit)
+
 > Live docs & setup portal: https://tqpqpqp.github.io/sumlator-security-audit/
 
 Zero-dependency Composite GitHub Action that audits your production domain's **HTTP security headers**, **SSL/TLS certificate**, **SPF**, and **DMARC** using the [Sumlator](https://sumlator.com) live inspection API, writes a rich Markdown report with an embeddable SVG security badge to `$GITHUB_STEP_SUMMARY`, and fails CI if security gates regress.
