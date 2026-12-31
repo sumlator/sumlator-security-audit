@@ -79,6 +79,13 @@ Customize at https://sumlator.com/badge
 - Runs on any GitHub-hosted runner with **Node.js 18+** (uses built-in `fetch`, zero npm install overhead).
 - Pass `api-key` via GitHub Secrets (`${{ secrets.SUMLATOR_API_KEY }}`) if targeting a rate-limit-exempt key.
 
+## Related Sumlator Open-Source Tools
+
+- **Official Zero-Auth MCP Server (20 tools):** https://github.com/tqpqpqp/sumlator-mcp
+- **Zero-Dependency CLI:** https://github.com/tqpqpqp/sumlator-cli
+- **Open Web Infrastructure Datasets (CC BY 4.0):** https://github.com/tqpqpqp/sumlator-open-datasets
+- **Live Raw Search (6.5M+ sites) & API Docs:** https://sumlator.com/developers
+
 ## License
 
 MIT
