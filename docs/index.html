@@ -11,7 +11,7 @@
   <meta property="og:description" content="Zero-dependency Composite GitHub Action for HTTP security headers, SSL/TLS, SPF/DMARC, and /llms.txt CI/CD gates with SVG badges.">
   <meta property="og:url" content="https://tqpqpqp.github.io/sumlator-security-audit/">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator Domain Security Audit — Free Zero-Auth GitHub Action", "url": "https://tqpqpqp.github.io/sumlator-security-audit/", "description": "Free zero-dependency GitHub Action to audit HTTP security headers (A+ to F), SSL/TLS, SPF, DMARC, and /llms.txt in CI/CD with pass/fail gates and SVG badges."}, {"@type": "SoftwareApplication", "name": "Sumlator Domain Security Audit (GitHub Action)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows (GitHub Actions)", "softwareVersion": "1.1.0", "license": "https://opensource.org/licenses/MIT", "url": "https://github.com/tqpqpqp/sumlator-security-audit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator Domain Security Audit — Free Zero-Auth GitHub Action", "url": "https://tqpqpqp.github.io/sumlator-security-audit/", "description": "Free zero-dependency GitHub Action to audit HTTP security headers (A+ to F), SSL/TLS, SPF, DMARC, and /llms.txt in CI/CD with pass/fail gates and SVG badges."}, {"@type": "SoftwareApplication", "name": "Sumlator Domain Security Audit (GitHub Action)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows (GitHub Actions)", "softwareVersion": "2.0.0", "license": "https://opensource.org/licenses/MIT", "url": "https://github.com/tqpqpqp/sumlator-security-audit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
   <style>
     :root {
       --bg: #09090b;
@@ -94,8 +94,9 @@
       <h1>Zero-Auth Domain Security Audit — GitHub Action</h1>
       <p class="lead">Composite GitHub Action powered by Node.js 18+ built-in <code>fetch</code> (zero npm install overhead) that audits your production domain's <strong>HTTP security headers (HSTS, CSP, X-Frame-Options, Referrer-Policy)</strong>, <strong>SSL/TLS certificate</strong>, <strong>SPF</strong>, <strong>DMARC</strong>, and <strong>/llms.txt</strong> via <a href="https://sumlator.com">Sumlator</a>, writes a Markdown summary + SVG badge to <code>$GITHUB_STEP_SUMMARY</code>, and fails CI if security gates regress.</p>
       <div class="cta-row">
-        <button type="button" class="btn btn-primary copy-btn" data-copy="uses: tqpqpqp/sumlator-security-audit@v1.1.0">Copy Action Pin (@v1.1.0)</button>
-        <a class="btn" href="https://github.com/tqpqpqp/sumlator-security-audit/releases/tag/v1.1.0">Release v1.1.0</a>
+        <button type="button" class="btn btn-primary copy-btn" data-copy="uses: tqpqpqp/sumlator-security-audit@v2">Copy Action Pin (@v1.1.0)</button>
+        <a class="btn" href="https://github.com/tqpqpqp/sumlator-security-audit/releases/tag/v2.0.0">Release v2.0.0</a>
+        <a class="btn" href="https://github.com/marketplace/actions/sumlator-domain-security-audit" target="_blank" rel="noopener">GitHub Marketplace</a>
         <a class="btn" href="https://sumlator.com/tools/site-check">Run Live Web Check</a>
         <a href="https://sumlator.com/site/cloudflare.com"><img src="https://sumlator.com/badge/cloudflare.com.svg?style=security" alt="Example Sumlator Security Badge" height="22"></a>
       </div>
@@ -125,7 +126,7 @@ jobs:
     steps:
       - name: Audit production domain with Sumlator
         id: sumlator
-        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        uses: tqpqpqp/sumlator-security-audit@v2
         with:
           domain: example.com
           min-security-grade: B
@@ -151,7 +152,7 @@ jobs:
     steps:
       - name: Audit production domain with Sumlator
         id: sumlator
-        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        uses: tqpqpqp/sumlator-security-audit@v2
         with:
           domain: example.com
           min-security-grade: B
@@ -176,7 +177,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Enforce Grade A + SPF/DMARC
-        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        uses: tqpqpqp/sumlator-security-audit@v2
         with:
           domain: example.com
           min-security-grade: A
@@ -195,7 +196,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Enforce Grade A + SPF/DMARC
-        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        uses: tqpqpqp/sumlator-security-audit@v2
         with:
           domain: example.com
           min-security-grade: A
@@ -218,7 +219,7 @@ jobs:
         domain: [example.com, docs.example.com, api.example.com]
     steps:
       - name: Audit ${{ matrix.domain }}
-        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        uses: tqpqpqp/sumlator-security-audit@v2
         with:
           domain: ${{ matrix.domain }}
           min-security-grade: B
@@ -241,12 +242,63 @@ jobs:
         domain: [example.com, docs.example.com, api.example.com]
     steps:
       - name: Audit ${{ matrix.domain }}
-        uses: tqpqpqp/sumlator-security-audit@v1.1.0
+        uses: tqpqpqp/sumlator-security-audit@v2
         with:
           domain: ${{ matrix.domain }}
           min-security-grade: B
           require-spf: &#x27;true&#x27;
           require-dmarc: &#x27;true&#x27;</code></pre>
+</article><article class="card">
+  <div class="card-head"><span>4. v2.0 SARIF 2.1.0 Code Scanning + Passive CVE Gate</span><button type="button" class="copy-btn" data-copy="name: Domain Security SARIF + CVE Gate
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: &#x27;0 6 * * 1&#x27;
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+    steps:
+      - name: Audit domains &amp; export SARIF 2.1.0
+        uses: tqpqpqp/sumlator-security-audit@v2
+        with:
+          domains: |
+            example.com
+            api.example.com
+          fail-on-grade: C
+          fail-on-cve: &#x27;true&#x27;
+          require-dnssec: &#x27;false&#x27;
+          sarif-file: sumlator-audit.sarif
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sumlator-audit.sarif">Copy YAML</button></div>
+  <p class="card-desc">Audit multiple domains in one step, fail CI on Grade D/F or high-confidence/CISA KEV passive CVEs, and upload SARIF 2.1.0 alerts straight to GitHub Security Code Scanning.</p>
+  <pre><code>name: Domain Security SARIF + CVE Gate
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+    steps:
+      - uses: tqpqpqp/sumlator-security-audit@v2
+        with:
+          domains: |
+            example.com
+            api.example.com
+          fail-on-grade: C
+          fail-on-cve: &#x27;true&#x27;
+          sarif-file: sumlator-audit.sarif
+      - if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sumlator-audit.sarif</code></pre>
 </article>
       </div>
     </section>
