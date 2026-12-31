@@ -1,10 +1,6 @@
-# Sumlator Domain Security Audit — GitHub Action (`v2.0`)
+# Sumlator Domain Security Audit — GitHub Action (v2.0)
 
-[![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-Sumlator_Domain_Security_Audit-09090b?style=flat&logo=github)](https://github.com/marketplace/actions/sumlator-domain-security-audit)
-
-> Live docs & copy-paste workflows: https://tqpqpqp.github.io/sumlator-security-audit/
-
-> Live docs & setup portal: https://tqpqpqp.github.io/sumlator-security-audit/
+> Live docs & setup portal: https://sumlator.github.io/sumlator-security-audit/
 
 Zero-dependency DevSecOps GitHub Action that audits one or multiple production domains for **HTTP security headers**, **SSL/TLS certificate hygiene**, **SPF / DMARC / DNSSEC / CAA**, and **passive CVE advisories**, uploads **SARIF 2.1.0** findings straight to **GitHub Security → Code Scanning**, and writes a full Markdown report to `$GITHUB_STEP_SUMMARY`.
 
@@ -30,7 +26,7 @@ jobs:
     steps:
       - name: Audit production domains with Sumlator
         id: sumlator
-        uses: tqpqpqp/sumlator-security-audit@v2
+        uses: sumlator/sumlator-security-audit@main
         with:
           domains: |
             example.com
