@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: software
+message: "If you use Sumlator Domain Security Audit GitHub Action in CI/CD or research, please cite it as below."
+title: "Sumlator Domain Security Audit GitHub Action"
+abstract: "Composite GitHub Action to audit domain HTTP security headers, SSL/TLS, SPF, DMARC, and /llms.txt posture via Sumlator with pass/fail CI gates and Markdown Step Summaries."
+authors:
+  - name: "Sumlator"
+    website: "https://sumlator.com"
+version: "1.1.0"
+date-released: "2026-12-31"
+license: MIT
+repository-code: "https://github.com/tqpqpqp/sumlator-security-audit"
+url: "https://tqpqpqp.github.io/sumlator-security-audit/"
+keywords:
+  - github-actions
+  - devsecops
+  - security-headers
+  - dmarc
+  - spf
+  - ssl-tls
