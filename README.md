@@ -4,6 +4,11 @@
 
 > **100% Free & Open:** Zero API keys, zero paywalls, zero commercial tiers — MIT-licensed zero-dependency GitHub Action emitting SARIF 2.1.0 alerts backed by [sumlator.com](https://sumlator.com).
 
+```bash
+# Run the same audit locally in 5 seconds (zero install, zero API key)
+npx -y sumlator-cli audit example.com
+```
+
 ![Sumlator Domain Security & SEO Audit report](docs/screenshot-audit.png)
 
 Zero-dependency DevSecOps GitHub Action that audits one or multiple production domains for **HTTP security headers**, **SSL/TLS certificate hygiene**, **SPF / DMARC / DNSSEC / CAA**, and **passive CVE advisories**, uploads **SARIF 2.1.0** findings straight to **GitHub Security → Code Scanning**, and writes a full Markdown report to `$GITHUB_STEP_SUMMARY`.
