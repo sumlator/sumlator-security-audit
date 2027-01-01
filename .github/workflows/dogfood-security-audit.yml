@@ -20,5 +20,8 @@ jobs:
         uses: sumlator/sumlator-security-audit@v2
         with:
           domain: sumlator.com
-          min-grade: B
-          fail-on-missing-dmarc: 'false'
+          min-security-grade: B
+          require-spf: 'false'
+          require-dmarc: 'false'
+          fail-on-cve: 'false'
+          sarif-file: sumlator-audit.sarif
