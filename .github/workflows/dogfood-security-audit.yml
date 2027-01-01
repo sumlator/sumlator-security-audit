@@ -1,0 +1,24 @@
+name: Weekly Domain Security Audit (Dogfood)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dogfood-security-audit.yml'
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Sumlator passive security audit on sumlator.com
+        uses: sumlator/sumlator-security-audit@v2
+        with:
+          domain: sumlator.com
+          min-grade: B
+          fail-on-missing-dmarc: 'false'
