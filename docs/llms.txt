@@ -1,27 +1,46 @@
 # Sumlator Domain Security Audit — GitHub Action (v2.0.0)
 
-> Zero-dependency Composite GitHub Action auditing HTTP security headers (A+..F), SSL/TLS, SPF/DMARC, DNSSEC, and high-confidence/CISA KEV passive CVEs with SARIF 2.1.0 Code Scanning export and multi-domain CI/CD gates.
+> **Global Website Rankings & Live Web Stack Search.** Zero-auth composite GitHub Action (`uses: sumlator/sumlator-security-audit@v2`) auditing HTTP security headers (Grade `A+..F`), SSL/TLS, SPF, DMARC, DNSSEC, CAA & passive CVEs with SARIF 2.1.0 upload to GitHub Code Scanning. Powered by Sumlator (https://sumlator.com): 19.5M+ multi-source website rankings (9 sources, 238 countries), 9.0M+ deep-crawled sites, 50,000+ tracked technologies, 28 MCP tools, and 40 CC BY 4.0 datasets.
 
-## Usage & Links
-- Workflow Action: `uses: sumlator/sumlator-security-audit@v2` (`@v1` preserved on `v1.1.1`)
-- GitHub Marketplace: https://github.com/marketplace/actions/sumlator-domain-security-audit
+## Official Links
+- GitHub Actions Marketplace (LIVE): https://github.com/marketplace/actions/sumlator-domain-security-audit
+- Interactive YAML Builder & Live Pre-Flight Tester: https://sumlator.github.io/sumlator-security-audit/
 - GitHub Repository: https://github.com/sumlator/sumlator-security-audit
+- Companion AI-Readiness CI Gate: https://github.com/marketplace/actions/sumlator-ai-readiness-website-rankings-audit
+- Companion AI-Readiness Portal: https://sumlator.github.io/sumlator-ai-readiness-action/
+- Live Hugging Face Space (AI-Readiness & Security): https://huggingface.co/spaces/sumlator/ai-readiness-and-security-audit
+- Root Ecosystem Portal: https://sumlator.github.io/
 
-## Canonical Platform & Discovery
-- Primary Machine Guide: https://sumlator.com/llms.txt
-- OpenAPI 3.1 Spec: https://sumlator.com/api/v1/openapi.json
-- ARD 1.0 AI Catalog: https://sumlator.com/.well-known/ai-catalog.json
-- MCP Server Card: https://sumlator.com/.well-known/mcp/server-card.json
-- Official MCP Registry (`v2.1.0`): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sumlator%2Fsumlator-mcp/versions/latest
-- Live Raw Web Search Explorer: https://sumlator.com/explorer
-- Open Datasets Portal (20 CC BY 4.0 Parquet Sets): https://sumlator.com/datasets
-- Hugging Face Hub (8 Public CC BY 4.0 Repos): https://huggingface.co/sumlator
-- Kaggle Mirror (8 Public CC BY 4.0 Repos): https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
+## Quick Workflow Example
+```yaml
+- name: Run Sumlator Domain Security Audit
+  uses: sumlator/sumlator-security-audit@v2
+  with:
+    domain: example.com
+    fail-on-grade: 'D'
+    require-spf: 'true'
+    require-dmarc: 'true'
+    sarif-file: sumlator-audit.sarif
+```
 
-## All 6 Sumlator GitHub Pages Portals
-- https://sumlator.github.io/sumlator-mcp/
-- https://sumlator.github.io/sumlator-cli/
-- https://sumlator.github.io/sumlator-security-audit/
-- https://sumlator.github.io/sumlator-sheets/
-- https://sumlator.github.io/sumlator-duckdb-cookbook/
-- https://sumlator.github.io/sumlator-open-datasets/
+## Action Inputs (`action.yml` v2.0.0)
+- `domain` (default `""`): Single domain name to audit.
+- `domains` (default `""`): Multiple newline- or comma-separated domains.
+- `fail-on-grade` (default `D`): Fail if HTTP security header grade is at or below this grade (`A+..F`).
+- `min-security-grade` (default `""`): Backward-compatible minimum grade gate.
+- `fail-on-cve` (default `false`): Fail if high-confidence or CISA KEV passive CVEs are detected.
+- `sarif-file` (default `""`): Write SARIF 2.1.0 report for `github/codeql-action/upload-sarif@v3`.
+- `require-spf` (default `true`): Fail if SPF TXT record is absent.
+- `require-dmarc` (default `true`): Fail if DMARC record is absent.
+- `require-dnssec` (default `false`): Fail if DNSSEC is disabled.
+- `require-caa` (default `false`): Fail if CAA record is absent.
+- `api-url` (default `https://sumlator.com`): Sumlator API base URL.
+- `api-key` (default `""`): Optional free `X-API-Key`.
+
+## Action Outputs
+- `security-grade`, `global-rank`, `badge-markdown`, `cve-count`, `sarif-file`, `passed`.
+
+## Open Data & Citations
+- Evergreen CERN Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25889301
+- Latest v2027.01.2 Release DOI: https://doi.org/10.5281/zenodo.25892607
+- Sumlator Platform & OpenAPI 3.1: https://sumlator.com/developers
