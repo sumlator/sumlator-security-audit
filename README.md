@@ -35,7 +35,7 @@ jobs:
     steps:
       - name: Audit production domains with Sumlator
         id: sumlator
-        uses: sumlator/sumlator-security-audit@main
+        uses: sumlator/sumlator-security-audit@v2
         with:
           domains: |
             example.com
@@ -105,3 +105,16 @@ jobs:
 ## License
 
 MIT
+---
+
+## Sumlator 4-Pillar Open Ecosystem (`sumlator.com` — 100% Free, Zero Auth)
+
+Sumlator unites **Multi-Source Website Rankings (`19.5M+` domains · `9` independent sources · `238` countries)**, **Raw Web Stack Search (`8.9M+` deep-crawled sites & `126.1M` backlinks)**, **Tech Stack & Infrastructure Intelligence (`9,200+` signatures)**, and **Live Security / OSINT / AI-Readiness (`SSL`, `Headers`, `SPF/DMARC`, `Web CVEs`, `/llms.txt`)**:
+
+| Channel | Official Link / Quick Install |
+|---|---|
+| **Multi-Source Website Rankings & Explorer** | [Top Websites (19.5M+ / 9 Sources)](https://sumlator.com/top) · [Raw Stack Explorer](https://sumlator.com/explorer) · [OpenAPI 3.1 Docs](https://sumlator.com/developers) |
+| **Browser Extensions (Official Stores)** | [Chrome Web Store](https://chromewebstore.google.com/detail/sumlator-%E2%80%94-web-stack-seo/ebmliplkmomomfbgbibhpoockalhnknl) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/sumlator-%E2%80%94-web-stack-seo/pccalmcbdefodgbcmngbmkabijlokago) |
+| **Official SDKs & Packages** | **PyPI:** [`pip install sumlator`](https://pypi.org/project/sumlator/) · **Go:** [`pkg.go.dev/github.com/sumlator/sumlator-go`](https://pkg.go.dev/github.com/sumlator/sumlator-go@v1.0.0) · **TS/Edge:** [`npm sumlator-sdk`](https://www.npmjs.com/package/sumlator-sdk) · **PHP:** [`sumlator-php`](https://github.com/sumlator/sumlator-php) · **n8n:** [`npm n8n-nodes-sumlator`](https://www.npmjs.com/package/n8n-nodes-sumlator) · **CLI:** [`npx sumlator-cli`](https://www.npmjs.com/package/sumlator-cli) · **MCP:** [`sumlator-mcp`](https://www.npmjs.com/package/sumlator-mcp) |
+| **IDE & Agent Tooling** | [VS Code / Cursor Extension](https://github.com/sumlator/sumlator-vscode) · [Raycast Extension](https://github.com/sumlator/sumlator-raycast) · [Agent Skills (`skills.sh`)](https://github.com/sumlator/sumlator-agent-skills) |
+| **28 CC BY 4.0 Datasets & 6 Public Kaggle Notebooks** | [Open Datasets Repo](https://github.com/sumlator/sumlator-open-datasets) · [AI Economy](https://www.kaggle.com/code/sumlator/ai-economy-llms-txt-adoption-3m) · [Email & DNS](https://www.kaggle.com/code/sumlator/email-dns-infrastructure-centralization-7m) · [Web CVE & ASN](https://www.kaggle.com/code/sumlator/web-cve-hosting-asn-security-posture) · [B2B SaaS TXT](https://www.kaggle.com/code/sumlator/b2b-saas-dns-txt-verification-share-7m) · [Country Security Index](https://www.kaggle.com/code/sumlator/global-country-web-security-index) · [TLD Economy & AI Blocking](https://www.kaggle.com/code/sumlator/tld-economy-ai-blocking-by-category) |
