@@ -1,5 +1,7 @@
 # Sumlator Domain Security Audit — GitHub Action (v2.0)
 
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-Sumlator_Domain_Security_Audit-blue?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/sumlator-domain-security-audit) · **Live on GitHub Actions Marketplace:** https://github.com/marketplace/actions/sumlator-domain-security-audit
+
 > Live docs & setup portal: https://sumlator.github.io/sumlator-security-audit/
 
 > **100% Free & Open:** Zero API keys, zero paywalls, zero commercial tiers — MIT-licensed zero-dependency GitHub Action emitting SARIF 2.1.0 alerts backed by [sumlator.com](https://sumlator.com).
