@@ -12,7 +12,7 @@
 - OpenAPI 3.1 Spec: https://sumlator.com/api/v1/openapi.json
 - ARD 1.0 AI Catalog: https://sumlator.com/.well-known/ai-catalog.json
 - MCP Server Card: https://sumlator.com/.well-known/mcp/server-card.json
-- Official MCP Registry (`v2.0.0` Triple Distribution): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tqpqpqp%2Fsumlator-mcp/versions/latest
+- Official MCP Registry (`v2.1.0`): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sumlator%2Fsumlator-mcp/versions/latest
 - Live Raw Web Search Explorer: https://sumlator.com/explorer
 - Open Datasets Portal (20 CC BY 4.0 Parquet Sets): https://sumlator.com/datasets
 - Hugging Face Hub (8 Public CC BY 4.0 Repos): https://huggingface.co/sumlator
